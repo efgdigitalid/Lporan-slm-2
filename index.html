@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Harian Penjualan</title>
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{--p:#2563eb;--pd:#1d4ed8;--s:#64748b;--ok:#10b981;--er:#ef4444;--wr:#f59e0b;--in:#06b6d4;--bg:#f1f5f9;--c:#fff;--t:#1e293b;--b:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;min-height:100vh}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.screen{display:none}.screen.active{display:block}
+.login-box{max-width:500px;margin:40px auto;background:var(--c);padding:40px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.1)}
+.login-box h1{text-align:center;margin-bottom:30px;color:var(--p);font-size:1.6rem}
+.login-tabs{display:flex;gap:10px;margin-bottom:24px}
+.tab-btn{flex:1;padding:12px;border:2px solid var(--b);background:#fff;border-radius:10px;cursor:pointer;font-weight:600;transition:all .3s}
+.tab-btn.active{background:var(--p);color:#fff;border-color:var(--p)}
+.setup-section{margin-top:30px;padding-top:30px;border-top:2px solid var(--b)}
+.setup-section h3{margin-bottom:16px;color:var(--s);font-size:1rem}
+.header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:24px;border-radius:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.header h2{font-size:1.2rem}.header small{opacity:.85;display:block;margin-top:4px}
+.nav-tabs{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.nav-btn{padding:12px 24px;border:none;background:var(--c);border-radius:12px;cursor:pointer;font-weight:600;white-space:nowrap;transition:all .3s;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
+.nav-btn.active{background:var(--p);color:#fff}
+.tab-content{display:none;background:var(--c);padding:24px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
+.tab-content.active{display:block}
+.tab-content h3{font-size:1.2rem;margin-bottom:20px;color:var(--p);border-bottom:2px solid var(--b);padding-bottom:10px}
+.tab-content h4{margin:24px 0 12px;color:var(--s);font-size:1rem}
+.target-section{background:var(--c);padding:24px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
+.target-section h3{font-size:1.1rem;margin-bottom:16px;color:var(--p)}
+.target-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.target-card{background:linear-gradient(135deg,#f8fafc,#e2e8f0);padding:16px;border-radius:12px;text-align:center;border:2px solid var(--b)}
+.target-card .label{display:block;font-size:.75rem;color:var(--s);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.target-card .value{display:block;font-size:1.2rem;font-weight:700;color:var(--p)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px;font-size:.9rem}
+.form-group input,.form-group select{width:100%;padding:12px 16px;border:2px solid var(--b);border-radius:10px;font-size:1rem;transition:all .3s;background:#fff}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.btn{padding:12px 24px;border:none;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-primary{background:var(--p);color:#fff}.btn-secondary{background:var(--s);color:#fff}.btn-success{background:var(--ok);color:#fff}.btn-danger{background:var(--er);color:#fff}.btn-warning{background:var(--wr);color:#fff}.btn-info{background:var(--in);color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.btn-sm{padding:8px 14px;font-size:.85rem}.btn-lg{padding:16px 32px;font-size:1.1rem}
+.form-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.pod-row{display:grid;grid-template-columns:2fr 1fr 2fr auto;gap:10px;margin-bottom:10px;align-items:center}
+.pod-row input{padding:10px;border:2px solid var(--b);border-radius:8px;font-size:.95rem}
+.filter-row{display:flex;gap:12px;margin-bottom:16px;align-items:end;flex-wrap:wrap}
+.riwayat-list{display:grid;gap:12px}
+.riwayat-item{background:var(--bg);padding:16px;border-radius:12px;border-left:4px solid var(--p)}
+.riwayat-header{display:flex;justify-content:space-between;margin-bottom:10px;align-items:center}
+.riwayat-header strong{color:var(--p)}
+.riwayat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:.9rem;margin-bottom:10px}
+.riwayat-grid div{background:#fff;padding:8px;border-radius:8px}
+.riwayat-item .actions{display:flex;gap:8px;margin-top:10px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px}
+.dash-card{background:linear-gradient(135deg,#f8fafc,#fff);border:2px solid var(--b);border-radius:16px;padding:20px}
+.dash-card h4{color:var(--p);margin-bottom:16px;font-size:1rem;border-bottom:1px solid var(--b);padding-bottom:8px}
+.dash-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b)}
+.dash-item:last-child{border-bottom:none}.dash-item span{color:var(--s);font-size:.9rem}.dash-item strong{font-size:1.05rem}
+.percent{background:var(--p);color:#fff;padding:4px 10px;border-radius:20px;font-size:.75rem;margin-left:8px}
+.negative{color:var(--er)!important}
+.table-wrapper{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--b)}
+th{background:var(--bg);font-weight:600;color:var(--s);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+tr:hover{background:var(--bg)}
+.filter-section{background:var(--c);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
+.laporan-card{background:var(--c);padding:24px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
+.laporan-card h4{color:var(--p);margin-bottom:16px;font-size:1.1rem}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;justify-content:center;align-items:center;z-index:2000;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:var(--c);border-radius:20px;width:100%;max-width:600px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-header{padding:20px 24px;border-bottom:2px solid var(--b);display:flex;justify-content:space-between;align-items:center}
+.modal-header h3{color:var(--p);font-size:1.2rem}
+.modal-content textarea{width:100%;flex:1;min-height:300px;padding:20px;border:none;font-family:'Courier New',monospace;font-size:.9rem;line-height:1.6;resize:none;background:#f8fafc}
+.modal-actions{padding:20px 24px;border-top:2px solid var(--b);display:flex;gap:12px;justify-content:flex-end}
+.status{position:fixed;bottom:20px;right:20px;padding:16px 24px;border-radius:12px;font-weight:600;transform:translateY(150px);transition:transform .3s;z-index:1000;max-width:400px;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+.status.show{transform:translateY(0)}.status.success{background:var(--ok);color:#fff}.status.error{background:var(--er);color:#fff}.status.info{background:var(--p);color:#fff}
+@media(max-width:768px){.container{padding:12px}.login-box{padding:24px;margin:20px auto}.form-row{grid-template-columns:1fr}.pod-row{grid-template-columns:1fr}.dashboard-grid{grid-template-columns:1fr}.header{flex-direction:column;text-align:center}.nav-tabs{overflow-x:scroll}.btn-lg{width:100%}.modal-content{max-height:95vh}.riwayat-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="screen active">
+    <div class="login-box">
+        <h1>📊 Laporan Harian Penjualan</h1>
+        <div class="login-tabs">
+            <button class="tab-btn active" onclick="switchTab('salesman',this)">Salesman</button>
+            <button class="tab-btn" onclick="switchTab('supervisor',this)">Supervisor</button>
+        </div>
+        <div id="salesmanLogin" class="login-form">
+            <div class="form-group">
+                <label>Kode Salesman</label>
+                <select id="loginKode"><option value="">Pilih Kode</option></select>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Masukkan password">
+            </div>
+            <button onclick="loginSalesman()" class="btn btn-primary btn-lg">Login</button>
+        </div>
+        <div id="supervisorLogin" class="login-form" style="display:none;">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="supervisorUser" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="supervisorPass" placeholder="Password">
+            </div>
+            <button onclick="loginSupervisor()" class="btn btn-primary btn-lg">Login Supervisor</button>
+        </div>
+        <div class="setup-section">
+            <h3>⚙️ Setup Pertama Kali</h3>
+            <div class="form-group">
+                <label>Web App URL (Google Apps Script):</label>
+                <input type="text" id="webAppUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <div class="form-row">
+                <button onclick="saveUrl()" class="btn btn-secondary">Simpan URL</button>
+                <button onclick="initDatabase()" class="btn btn-warning">🚀 Init Database</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SALESMAN SCREEN -->
+<div id="salesmanScreen" class="screen">
+    <header class="header">
+        <div>
+            <h2>👤 Salesman: <span id="salesmanName"></span> (<span id="salesmanKode"></span>)</h2>
+            <small id="currentDateDisplay"></small>
+        </div>
+        <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+    </header>
+    <section class="target-section">
+        <h3>🎯 Target Bulan Ini (Terkunci)</h3>
+        <div class="target-grid">
+            <div class="target-card"><span class="label">Target EC</span><span class="value" id="tEC">-</span></div>
+            <div class="target-card"><span class="label">Target Item</span><span class="value" id="tItem">-</span></div>
+            <div class="target-card"><span class="label">Target Month</span><span class="value" id="tMonth">-</span></div>
+            <div class="target-card"><span class="label">Target YTD</span><span class="value" id="tYTD">-</span></div>
+            <div class="target-card"><span class="label">MTD Target</span><span class="value" id="tMTD">-</span></div>
+            <div class="target-card"><span class="label">MTD YTD</span><span class="value" id="tMTDYTD">-</span></div>
+            <div class="target-card"><span class="label">Hari Kerja</span><span class="value" id="tHari">-</span></div>
+        </div>
+    </section>
+    <div class="nav-tabs">
+        <button class="nav-btn active" onclick="showSalesmanTab('input',this)">📝 Input</button>
+        <button class="nav-btn" onclick="showSalesmanTab('riwayat',this)">📋 Riwayat</button>
+        <button class="nav-btn" onclick="showSalesmanTab('dashboard',this)">📊 Dashboard</button>
+    </div>
+    <div id="tabInput" class="tab-content active">
+        <h3>Input Data Harian</h3>
+        <form id="salesForm" onsubmit="submitData(event)">
+            <div class="form-row">
+                <div class="form-group"><label>Tanggal</label><input type="date" id="inputDate" required></div>
+                <div class="form-group"><label>Call (tk)</label><input type="number" id="inputCall" min="0" required></div>
+                <div class="form-group"><label>EC HI (tk)</label><input type="number" id="inputEC" min="0" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Total Item HI</label><input type="number" id="inputItem" min="0" required></div>
+                <div class="form-group"><label>Sales HI (Rp)</label><input type="number" id="inputSales" min="0" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Target Coll (Rp)</label><input type="number" id="inputTargetColl" min="0" required></div>
+                <div class="form-group"><label>Realisasi Coll (Rp)</label><input type="number" id="inputRealisasiColl" min="0" required></div>
+            </div>
+            <h4>📋 POD (Outlet Tidak Bayar)</h4>
+            <div id="podContainer">
+                <div class="pod-row">
+                    <input type="text" placeholder="Nama Toko" class="pod-toko">
+                    <input type="number" placeholder="Rp" class="pod-rp" min="0">
+                    <input type="text" placeholder="Keterangan" class="pod-ket">
+                    <button type="button" onclick="removePOD(this)" class="btn btn-danger btn-sm">×</button>
+                </div>
+            </div>
+            <button type="button" onclick="addPOD()" class="btn btn-secondary btn-sm">+ Tambah POD</button>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">💾 Simpan Data</button>
+            </div>
+        </form>
+    </div>
+    <div id="tabRiwayat" class="tab-content">
+        <h3>📋 Riwayat Input</h3>
+        <div class="filter-row">
+            <div class="form-group"><label>Filter Tanggal</label><input type="date" id="filterTanggal" onchange="loadRiwayat()"></div>
+            <button onclick="loadRiwayat()" class="btn btn-secondary">🔄 Refresh</button>
+        </div>
+        <div id="riwayatList" class="riwayat-list"></div>
+    </div>
+    <div id="tabDashboard" class="tab-content">
+        <h3>📊 Dashboard Hari Ini</h3>
+        <div class="dashboard-grid" id="salesmanDashboard"></div>
+        <h4>📋 POD Bulan Ini</h4>
+        <div class="table-wrapper">
+            <table id="podTable">
+                <thead><tr><th>Tanggal</th><th>Toko</th><th>Rp</th><th>Ket</th></tr></thead>
+                <tbody id="podTableBody"></tbody>
+            </table>
+        </div>
+        <div class="form-actions">
+            <button onclick="generateWA()" class="btn btn-success btn-lg">📋 Generate Laporan (Copy)</button>
+        </div>
+    </div>
+</div>
+
+<!-- SUPERVISOR SCREEN -->
+<div id="supervisorScreen" class="screen">
+    <header class="header">
+        <h2>👔 Dashboard Supervisor</h2>
+        <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+    </header>
+    <div class="nav-tabs">
+        <button class="nav-btn active" onclick="showSupervisorTab('salesman',this)">👥 Salesman</button>
+        <button class="nav-btn" onclick="showSupervisorTab('monitoring',this)">📡 Monitoring</button>
+        <button class="nav-btn" onclick="showSupervisorTab('riwayatSupervisor',this)">📋 Semua Riwayat</button>
+        <button class="nav-btn" onclick="showSupervisorTab('laporan',this)">📊 Laporan</button>
+    </div>
+    <div id="tabSalesman" class="tab-content active">
+        <h3>👥 Manajemen Salesman</h3>
+        <form id="salesmanForm" onsubmit="saveSalesman(event)">
+            <div class="form-row">
+                <div class="form-group"><label>Kode Salesman</label><input type="text" id="smKode" placeholder="S005" required></div>
+                <div class="form-group"><label>Nama</label><input type="text" id="smNama" placeholder="Nama Salesman" required></div>
+                <div class="form-group"><label>Password</label><input type="text" id="smPassword" placeholder="Password" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Simpan Salesman</button>
+        </form>
+        <h4 style="margin-top:24px;">Daftar Salesman</h4>
+        <div class="table-wrapper">
+            <table id="salesmanTable">
+                <thead><tr><th>Kode</th><th>Nama</th><th>Password</th><th>Aksi</th></tr></thead>
+                <tbody id="salesmanTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <div id="tabMonitoring" class="tab-content">
+        <h3>📡 Monitoring Real-Time Salesman</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Lihat status input salesman hari ini secara real-time</p>
+        <button onclick="loadMonitoringSalesman()" class="btn btn-secondary" style="margin-bottom:16px;">🔄 Refresh</button>
+        <div id="monitoringResult"></div>
+    </div>
+    <div id="tabRiwayatSupervisor" class="tab-content">
+        <h3>📋 Semua Riwayat Data</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Lihat dan edit semua data dari semua salesman</p>
+        <button onclick="loadRiwayatSupervisor()" class="btn btn-secondary" style="margin-bottom:16px;">🔄 Refresh</button>
+        <div id="riwayatSupervisorResult"></div>
+    </div>
+    <div id="tabLaporan" class="tab-content">
+        <h3>📊 Laporan & Analisis</h3>
+        <div class="filter-section">
+            <div class="form-row">
+                <div class="form-group"><label>Dari Tanggal</label><input type="date" id="lapDari"></div>
+                <div class="form-group"><label>Sampai Tanggal</label><input type="date" id="lapSampai"></div>
+                <div class="form-group"><label>Kode Salesman (Opsional)</label><select id="lapSalesman"><option value="">Semua</option></select></div>
+            </div>
+            <div class="form-actions">
+                <button onclick="loadLaporanPeriode()" class="btn btn-info">📅 Periode</button>
+                <button onclick="loadLaporanAkumulasi()" class="btn btn-primary">📊 Akumulasi</button>
+                <button onclick="loadLaporanPerSalesman()" class="btn btn-warning">👤 Per Salesman</button>
+                <button onclick="loadLaporanTanggal()" class="btn btn-success">📆 Per Tanggal</button>
+            </div>
+        </div>
+        <div id="laporanResult"></div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="modalLaporan" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📋 Laporan Generated</h3>
+            <button onclick="closeModal()" class="btn btn-danger btn-sm">×</button>
+        </div>
+        <textarea id="laporanText" readonly></textarea>
+        <div class="modal-actions">
+            <button onclick="copyLaporan()" class="btn btn-success">📋 Copy</button>
+            <button onclick="closeModal()" class="btn btn-secondary">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<div id="statusMessage" class="status"></div>
+
+</div>
+
+<script>
+// ============================================
+// FRONTEND: LAPORAN PENJUALAN
+// ============================================
+
+const APP={url:localStorage.getItem('webAppUrl')||'',user:null,type:null,salesmanList:[],currentDashboard:null};
+
+document.addEventListener('DOMContentLoaded',()=>{
+    if(APP.url){document.getElementById('webAppUrl').value=APP.url;loadSalesmanList()}
+    const today=new Date().toISOString().split('T')[0];
+    document.getElementById('inputDate').value=today;
+    document.getElementById('filterTanggal').value=today;
+    document.getElementById('lapDari').value=today;
+    document.getElementById('lapSampai').value=today;
+    const now=new Date();
+    document.getElementById('currentDateDisplay').textContent=now.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+});
+
+function saveUrl(){APP.url=document.getElementById('webAppUrl').value.trim();if(!APP.url){showStatus('URL wajib diisi!','error');return}localStorage.setItem('webAppUrl',APP.url);showStatus('URL berhasil disimpan!','success');loadSalesmanList()}
+
+async function initDatabase(){if(!APP.url){showStatus('Isi URL terlebih dahulu!','error');return}showStatus('Menginisialisasi database...','info');const result=await postData({action:'init'});if(result.success){showStatus(result.message,'success')}else{showStatus('Error: '+(result.error||'Gagal init'),'error')}}
+
+async function postData(payload){try{const response=await fetch(APP.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!response.ok)throw new Error('Network error');return await response.json()}catch(error){showStatus('Error: '+error.message,'error');return{success:false,error:error.message}}}
+
+function switchTab(type,btn){document.querySelectorAll('.login-tabs .tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(type==='salesman'){document.getElementById('salesmanLogin').style.display='block';document.getElementById('supervisorLogin').style.display='none'}else{document.getElementById('salesmanLogin').style.display='none';document.getElementById('supervisorLogin').style.display='block'}}
+
+async function loadSalesmanList(){const result=await postData({action:'getSalesman'});if(result.success){APP.salesmanList=result.data;const select=document.getElementById('loginKode');const lapSelect=document.getElementById('lapSalesman');select.innerHTML='<option value="">Pilih Kode</option>';lapSelect.innerHTML='<option value="">Semua</option>';result.data.forEach(s=>{select.innerHTML+=`<option value="${s.kode}">${s.kode} - ${s.nama}</option>`;lapSelect.innerHTML+=`<option value="${s.kode}">${s.kode} - ${s.nama}</option>`})}}
+
+async function loginSalesman(){const kode=document.getElementById('loginKode').value;const password=document.getElementById('loginPassword').value;if(!kode||!password){showStatus('Kode dan password wajib diisi!','error');return}const result=await postData({action:'login',kode,password});if(result.success){APP.user=result;APP.type='salesman';showSalesmanScreen();showStatus('Login berhasil! Selamat datang '+result.nama,'success')}else{showStatus(result.message||'Login gagal!','error')}}
+
+async function loginSupervisor(){const username=document.getElementById('supervisorUser').value;const password=document.getElementById('supervisorPass').value;const result=await postData({action:'loginSupervisor',username,password});if(result.success){APP.user=result;APP.type='supervisor';showSupervisorScreen();showStatus('Login Supervisor berhasil!','success')}else{showStatus(result.message||'Login gagal!','error')}}
+
+function logout(){APP.user=null;APP.type=null;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('loginScreen').classList.add('active');showStatus('Logout berhasil!','info')}
+
+function showSalesmanScreen(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('salesmanScreen').classList.add('active');document.getElementById('salesmanName').textContent=APP.user.nama;document.getElementById('salesmanKode').textContent=APP.user.kode;loadDashboard()}
+
+function showSalesmanTab(tab,btn){document.querySelectorAll('#salesmanScreen .nav-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#salesmanScreen .tab-content').forEach(t=>t.classList.remove('active'));document.getElementById('tab'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');if(tab==='riwayat')loadRiwayat();if(tab==='dashboard')loadDashboard()}
+
+function addPOD(){const container=document.getElementById('podContainer');const row=document.createElement('div');row.className='pod-row';row.innerHTML='<input type="text" placeholder="Nama Toko" class="pod-toko"><input type="number" placeholder="Rp" class="pod-rp" min="0"><input type="text" placeholder="Keterangan" class="pod-ket"><button type="button" onclick="removePOD(this)" class="btn btn-danger btn-sm">×</button>';container.appendChild(row)}
+
+function removePOD(btn){btn.parentElement.remove()}
+
+async function submitData(e){e.preventDefault();const tanggal=document.getElementById('inputDate').value;const call=parseInt(document.getElementById('inputCall').value)||0;const ec=parseInt(document.getElementById('inputEC').value)||0;const item=parseInt(document.getElementById('inputItem').value)||0;const sales=parseFloat(document.getElementById('inputSales').value)||0;const targetColl=parseFloat(document.getElementById('inputTargetColl').value)||0;const realisasiColl=parseFloat(document.getElementById('inputRealisasiColl').value)||0;const date=new Date(tanggal);const bulan=date.getMonth()+1;const tahun=date.getFullYear();const podRows=document.querySelectorAll('.pod-row');let podToko='',podRp=0,podKet='';if(podRows.length>0){const firstPod=podRows[0];podToko=firstPod.querySelector('.pod-toko').value;podRp=parseFloat(firstPod.querySelector('.pod-rp').value)||0;podKet=firstPod.querySelector('.pod-ket').value}const result=await postData({action:'saveHarian',tanggal,bulan,tahun,kodeSalesman:APP.user.kode,call,ec,item,sales,targetColl,realisasiColl,podToko,podRp,podKet});if(result.success){showStatus('Data berhasil disimpan!','success');document.getElementById('salesForm').reset();document.getElementById('inputDate').value=new Date().toISOString().split('T')[0];document.getElementById('podContainer').innerHTML='<div class="pod-row"><input type="text" placeholder="Nama Toko" class="pod-toko"><input type="number" placeholder="Rp" class="pod-rp" min="0"><input type="text" placeholder="Keterangan" class="pod-ket"><button type="button" onclick="removePOD(this)" class="btn btn-danger btn-sm">×</button></div>'}else{showStatus('Gagal menyimpan: '+(result.error||'Unknown error'),'error')}}
+
+async function loadRiwayat(){const tanggal=document.getElementById('filterTanggal').value;const result=await postData({action:'getRiwayat',kodeSalesman:APP.user.kode});const container=document.getElementById('riwayatList');container.innerHTML='';if(!result.success||result.data.length===0){container.innerHTML='<p style="text-align:center;color:#94a3b8;padding:40px;">Tidak ada riwayat</p>';return}let data=result.data;if(tanggal){data=data.filter(d=>d.tanggal===tanggal)}data.forEach(item=>{const div=document.createElement('div');div.className='riwayat-item';div.innerHTML=`<div class="riwayat-header"><strong>${formatDate(item.tanggal)}</strong><span style="color:#94a3b8;font-size:0.8rem;">${item.id.substring(0,8)}...</span></div><div class="riwayat-grid"><div>Call: <strong>${item.call}</strong></div><div>EC: <strong>${item.ec}</strong></div><div>Item: <strong>${item.item}</strong></div><div>Sales: <strong>${formatRupiah(item.sales)}</strong></div><div>Target Coll: <strong>${formatRupiah(item.targetColl)}</strong></div><div>Realisasi: <strong>${formatRupiah(item.realisasiColl)}</strong></div></div>${item.podToko?`<div style="margin-top:8px;color:#ef4444;font-size:0.9rem;">📋 POD: ${item.podToko} - ${formatRupiah(item.podRp)} (${item.podKet})</div>`:''}<div class="actions"><button onclick="editData('${item.id}','${item.tanggal}',${item.call},${item.ec},${item.item},${item.sales},${item.targetColl},${item.realisasiColl},'${item.podToko||''}',${item.podRp||0},'${item.podKet||''}')" class="btn btn-warning btn-sm">✏️ Edit</button><button onclick="deleteData('${item.id}')" class="btn btn-danger btn-sm">🗑️ Hapus</button></div>`;container.appendChild(div)})}
+
+function editData(id,tanggal,call,ec,item,sales,targetColl,realisasiColl,podToko,podRp,podKet){const newTanggal=prompt('Tanggal (YYYY-MM-DD):',tanggal);if(!newTanggal)return;const newCall=parseInt(prompt('Call:',call))||0;const newEc=parseInt(prompt('EC HI:',ec))||0;const newItem=parseInt(prompt('Total Item:',item))||0;const newSales=parseFloat(prompt('Sales (Rp):',sales))||0;const newTargetColl=parseFloat(prompt('Target Coll (Rp):',targetColl))||0;const newRealisasiColl=parseFloat(prompt('Realisasi Coll (Rp):',realisasiColl))||0;postData({action:'editHarian',id,tanggal:newTanggal,call:newCall,ec:newEc,item:newItem,sales:newSales,targetColl:newTargetColl,realisasiColl:newRealisasiColl,podToko,podRp,podKet}).then(result=>{if(result.success){showStatus('Data berhasil diupdate!','success');loadRiwayat()}else{showStatus('Gagal update: '+result.message,'error')}})}
+
+async function deleteData(id){if(!confirm('Yakin hapus data ini?'))return;const result=await postData({action:'deleteHarian',id});if(result.success){showStatus('Data berhasil dihapus!','success');loadRiwayat()}else{showStatus('Gagal hapus!','error')}}
+
+async function loadDashboard(){const today=new Date().toISOString().split('T')[0];const date=new Date();const result=await postData({action:'getDashboard',kodeSalesman:APP.user.kode,tanggal:today,bulan:date.getMonth()+1,tahun:date.getFullYear()});if(!result.success){showStatus('Gagal load dashboard!','error');return}APP.currentDashboard=result;if(result.target){document.getElementById('tEC').textContent=result.target.targetEC+' tk';document.getElementById('tItem').textContent=result.target.targetItem+' tk';document.getElementById('tMonth').textContent=formatRupiah(result.target.targetMonth);document.getElementById('tYTD').textContent=formatRupiah(result.target.targetYTD);document.getElementById('tMTD').textContent=formatRupiah(result.target.mtdTarget);document.getElementById('tMTDYTD').textContent=formatRupiah(result.target.mtdYTD);document.getElementById('tHari').textContent=result.target.hariKerja+' hari'}const dash=document.getElementById('salesmanDashboard');dash.innerHTML=`<div class="dash-card"><h4>📞 Call & EC</h4><div class="dash-item"><span>Call HI:</span><strong>${result.hi.call} tk</strong></div><div class="dash-item"><span>EC HI:</span><strong>${result.hi.ec} tk</strong><span class="percent">${result.percent.ec}%</span></div><div class="dash-item"><span>Call MTD:</span><strong>${result.mtd.call} tk</strong></div><div class="dash-item"><span>EC MTD:</span><strong>${result.mtd.ec} tk</strong><span class="percent">${result.percent.ecMTD}%</span></div></div><div class="dash-card"><h4>📦 Item</h4><div class="dash-item"><span>Total Item HI:</span><strong>${result.hi.item} item</strong></div><div class="dash-item"><span>Avg Item HI:</span><strong>${result.percent.avgItemHI} item</strong></div><div class="dash-item"><span>Total Item MTD:</span><strong>${result.mtd.item} item</strong></div><div class="dash-item"><span>Avg Item MTD:</span><strong>${result.percent.avgItemMTD} item</strong></div></div><div class="dash-card"><h4>💰 Sales</h4><div class="dash-item"><span>Sales HI:</span><strong>${formatRupiah(result.hi.sales)}</strong></div><div class="dash-item"><span>Sales MTD:</span><strong>${formatRupiah(result.mtd.sales)}</strong><span class="percent">${result.percent.salesMTD}%</span></div><div class="dash-item"><span>Sales YTD:</span><strong>${formatRupiah(result.ytd.sales)}</strong><span class="percent">${result.percent.salesYTD}%</span></div></div><div class="dash-card"><h4>⚠️ OD (Overdue)</h4><div class="dash-item"><span>Target Coll:</span><strong>${formatRupiah(result.od.targetColl)}</strong></div><div class="dash-item"><span>Realisasi Coll:</span><strong>${formatRupiah(result.od.realisasiColl)}</strong></div><div class="dash-item"><span>OD Value:</span><strong class="negative">${formatRupiah(result.od.value)}</strong></div><div class="dash-item"><span>OD %:</span><strong class="negative">${result.percent.od}%</strong></div></div>`;const podBody=document.getElementById('podTableBody');podBody.innerHTML='';if(result.pod&&result.pod.length>0){result.pod.forEach(p=>{podBody.innerHTML+=`<tr><td>${p.tanggal}</td><td>${p.toko}</td><td>${formatRupiah(p.rp)}</td><td>${p.ket}</td></tr>`})}else{podBody.innerHTML='<tr><td colspan="4" style="text-align:center;color:#94a3b8;">Tidak ada POD</td></tr>'}}
+
+function generateWA(){if(!APP.currentDashboard){showStatus('Dashboard belum dimuat!','error');return}const d=APP.currentDashboard;const today=new Date().toISOString().split('T')[0];const dateObj=new Date();let laporan=`*LAPORAN HARIAN PENJUALAN*\n`;laporan+=`═══════════════════════════════\n\n`;laporan+=`📅 *Tanggal:* ${formatDateLong(today)}\n`;laporan+=`👤 *Salesman:* ${APP.user.nama} (${APP.user.kode})\n`;laporan+=`📆 *Bulan/Tahun:* ${dateObj.getMonth()+1}/${dateObj.getFullYear()}\n\n`;laporan+=`🎯 *TARGET BULAN INI*\n`;laporan+=`───────────────────────────────\n`;laporan+=`Target EC      : ${d.target.targetEC} tk\n`;laporan+=`Target Item    : ${d.target.targetItem} tk\n`;laporan+=`Target Month   : ${formatRupiah(d.target.targetMonth)}\n`;laporan+=`Target YTD     : ${formatRupiah(d.target.targetYTD)}\n`;laporan+=`MTD Target     : ${formatRupiah(d.target.mtdTarget)}\n`;laporan+=`MTD YTD        : ${formatRupiah(d.target.mtdYTD)}\n`;laporan+=`Hari Kerja     : ${d.target.hariKerja} hari\n\n`;laporan+=`📞 *CALL & EC*\n`;laporan+=`───────────────────────────────\n`;laporan+=`Call HI        : ${d.hi.call} tk\n`;laporan+=`EC HI          : ${d.hi.ec} tk (${d.percent.ec}%)\n`;laporan+=`Call MTD       : ${d.mtd.call} tk\n`;laporan+=`EC MTD         : ${d.mtd.ec} tk (${d.percent.ecMTD}%)\n\n`;laporan+=`📦 *ITEM*\n`;laporan+=`───────────────────────────────\n`;laporan+=`Total Item HI  : ${d.hi.item} item\n`;laporan+=`Avg Item HI    : ${d.percent.avgItemHI} item\n`;laporan+=`Total Item MTD : ${d.mtd.item} item\n`;laporan+=`Avg Item MTD   : ${d.percent.avgItemMTD} item\n\n`;laporan+=`💰 *SALES*\n`;laporan+=`───────────────────────────────\n`;laporan+=`Sales HI       : ${formatRupiah(d.hi.sales)}\n`;laporan+=`Sales MTD      : ${formatRupiah(d.mtd.sales)} (${d.percent.salesMTD}%)\n`;laporan+=`Sales YTD      : ${formatRupiah(d.ytd.sales)} (${d.percent.salesYTD}%)\n\n`;laporan+=`⚠️ *OD (OVERDUE)*\n`;laporan+=`───────────────────────────────\n`;laporan+=`Target Coll    : ${formatRupiah(d.od.targetColl)}\n`;laporan+=`Realisasi Coll : ${formatRupiah(d.od.realisasiColl)}\n`;laporan+=`OD Value       : ${formatRupiah(d.od.value)}\n`;laporan+=`OD %           : ${d.percent.od}%\n\n`;if(d.pod&&d.pod.length>0){laporan+=`📋 *POD (Outlet Tidak Bayar)*\n`;laporan+=`───────────────────────────────\n`;d.pod.forEach((p,i)=>{laporan+=`${i+1}. ${p.toko} - ${formatRupiah(p.rp)} (${p.ket})\n`});laporan+=`\n`}laporan+=`═══════════════════════════════\n`;laporan+=`Generated: ${new Date().toLocaleString('id-ID')}\n`;laporan+=`Aplikasi: Laporan Harian Penjualan`;document.getElementById('laporanText').value=laporan;document.getElementById('modalLaporan').classList.add('active')}
+
+function closeModal(){document.getElementById('modalLaporan').classList.remove('active')}
+
+function copyLaporan(){const textarea=document.getElementById('laporanText');textarea.select();textarea.setSelectionRange(0,99999);try{navigator.clipboard.writeText(textarea.value).then(()=>{showStatus('Laporan berhasil dicopy!','success')})}catch(err){document.execCommand('copy');showStatus('Laporan berhasil dicopy!','success')}}
+
+function showSupervisorScreen(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('supervisorScreen').classList.add('active');loadSalesmanTable()}
+
+function showSupervisorTab(tab,btn){document.querySelectorAll('#supervisorScreen .nav-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#supervisorScreen .tab-content').forEach(t=>t.classList.remove('active'));document.getElementById('tab'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');if(tab==='salesman')loadSalesmanTable();if(tab==='monitoring')loadMonitoringSalesman();if(tab==='riwayatSupervisor')loadRiwayatSupervisor()}
+
+async function loadSalesmanTable(){const result=await postData({action:'getSalesman'});if(!result.success)return;const tbody=document.getElementById('salesmanTableBody');tbody.innerHTML='';result.data.forEach(s=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${s.kode}</td><td>${s.nama}</td><td>••••••</td><td><button onclick="editSalesman('${s.kode}','${s.nama}','${s.password}')" class="btn btn-warning btn-sm">✏️</button><button onclick="hapusSalesman('${s.kode}')" class="btn btn-danger btn-sm">🗑️</button></td>`;tbody.appendChild(tr)})}
+
+async function saveSalesman(e){e.preventDefault();const kode=document.getElementById('smKode').value.trim();const nama=document.getElementById('smNama').value.trim();const password=document.getElementById('smPassword').value.trim();if(!kode||!nama||!password){showStatus('Semua field wajib diisi!','error');return}const result=await postData({action:'saveSalesman',kode,nama,password});if(result.success){showStatus(result.message,'success');document.getElementById('salesmanForm').reset();loadSalesmanTable();loadSalesmanList()}else{showStatus(result.message||'Gagal menyimpan!','error')}}
+
+function editSalesman(kode,nama,password){document.getElementById('smKode').value=kode;document.getElementById('smNama').value=nama;document.getElementById('smPassword').value=password}
+
+async function hapusSalesman(kode){if(!confirm('Yakin hapus salesman '+kode+'?'))return;const result=await postData({action:'deleteSalesman',kode});if(result.success){showStatus(result.message,'success');loadSalesmanTable();loadSalesmanList()}else{showStatus(result.message,'error')}}
+
+// ============================================
+// SUPERVISOR: MONITORING REAL-TIME
+// ============================================
+
+async function loadMonitoringSalesman(){const container=document.getElementById('monitoringResult');if(!container)return;container.innerHTML='<p style="text-align:center;color:#94a3b8;padding:40px;">Memuat data...</p>';const salesmanResult=await postData({action:'getSalesman'});if(!salesmanResult.success){container.innerHTML='<p style="text-align:center;color:#ef4444;">Gagal memuat data</p>';return}const today=new Date().toISOString().split('T')[0];const date=new Date();const bulan=date.getMonth()+1;const tahun=date.getFullYear();let html=`<div style="display:grid;gap:16px;">`;for(const sm of salesmanResult.data){const dashResult=await postData({action:'getDashboard',kodeSalesman:sm.kode,tanggal:today,bulan,tahun});if(!dashResult.success||!dashResult.target)continue;const d=dashResult;html+=`<div class="laporan-card" style="border-left:4px solid var(--p);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h4 style="margin:0;">👤 ${sm.kode} - ${sm.nama}</h4><span style="background:${d.hi.call>0?'#10b981':'#ef4444'};color:white;padding:4px 12px;border-radius:20px;font-size:0.8rem;">${d.hi.call>0?'✅ Sudah Input':'❌ Belum Input'}</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;"><div style="background:#f8fafc;padding:12px;border-radius:8px;text-align:center;"><div style="color:#64748b;font-size:0.75rem;">Call HI</div><div style="font-size:1.2rem;font-weight:700;color:#2563eb;">${d.hi.call}</div></div><div style="background:#f8fafc;padding:12px;border-radius:8px;text-align:center;"><div style="color:#64748b;font-size:0.75rem;">EC HI</div><div style="font-size:1.2rem;font-weight:700;color:#2563eb;">${d.hi.ec}</div></div><div style="background:#f8fafc;padding:12px;border-radius:8px;text-align:center;"><div style="color:#64748b;font-size:0.75rem;">Item HI</div><div style="font-size:1.2rem;font-weight:700;color:#2563eb;">${d.hi.item}</div></div><div style="background:#f8fafc;padding:12px;border-radius:8px;text-align:center;"><div style="color:#64748b;font-size:0.75rem;">Sales HI</div><div style="font-size:1.2rem;font-weight:700;color:#2563eb;">${formatRupiah(d.hi.sales)}</div></div><div style="background:#f8fafc;padding:12px;border-radius:8px;text-align:center;"><div style="color:#64748b;font-size:0.75rem;">Sales MTD</div><div style="font-size:1.2rem;font-weight:700;color:#2563eb;">${formatRupiah(d.mtd.sales)}</div></div><div style="background:#f8fafc;padding:12px;border-radius:8px;text-align:center;"><div style="color:#64748b;font-size:0.75rem;">Ach MTD</div><div style="font-size:1.2rem;font-weight:700;color:${parseFloat(d.percent.salesMTD)>=100?'#10b981':'#f59e0b'};">${d.percent.salesMTD}%</div></div></div><div style="margin-top:12px;display:flex;gap:8px;"><button onclick="lihatDetailSalesman('${sm.kode}','${sm.nama}')" class="btn btn-info btn-sm">📋 Detail</button><button onclick="lihatRiwayatSalesman('${sm.kode}','${sm.nama}')" class="btn btn-primary btn-sm">📋 Riwayat</button><button onclick="editDataSalesman('${sm.kode}','${sm.nama}')" class="btn btn-warning btn-sm">✏️ Edit Data</button></div></div>`}html+=`</div>`;container.innerHTML=html}
+
+async function lihatDetailSalesman(kode,nama){const today=new Date().toISOString().split('T')[0];const date=new Date();const result=await postData({action:'getDashboard',kodeSalesman:kode,tanggal:today,bulan:date.getMonth()+1,tahun:date.getFullYear()});if(!result.success){showStatus('Gagal memuat detail!','error');return}const d=result;let laporan=`*DETAIL SALESMAN - ${kode}*\n`;laporan+=`Nama: ${nama}\n`;laporan+=`Tanggal: ${formatDateLong(today)}\n\n`;laporan+=`📞 CALL & EC:\n`;laporan+=`Call HI: ${d.hi.call} tk\n`;laporan+=`EC HI: ${d.hi.ec} tk (${d.percent.ec}%)\n`;laporan+=`Call MTD: ${d.mtd.call} tk\n`;laporan+=`EC MTD: ${d.mtd.ec} tk (${d.percent.ecMTD}%)\n\n`;laporan+=`📦 ITEM:\n`;laporan+=`Item HI: ${d.hi.item}\n`;laporan+=`Avg HI: ${d.percent.avgItemHI}\n`;laporan+=`Item MTD: ${d.mtd.item}\n`;laporan+=`Avg MTD: ${d.percent.avgItemMTD}\n\n`;laporan+=`💰 SALES:\n`;laporan+=`Sales HI: ${formatRupiah(d.hi.sales)}\n`;laporan+=`Sales MTD: ${formatRupiah(d.mtd.sales)} (${d.percent.salesMTD}%)\n`;laporan+=`Sales YTD: ${formatRupiah(d.ytd.sales)} (${d.percent.salesYTD}%)\n\n`;laporan+=`⚠️ OD:\n`;laporan+=`OD Value: ${formatRupiah(d.od.value)}\n`;laporan+=`OD %: ${d.percent.od}%\n`;showModalLaporan(laporan)}
+
+// ============================================
+// SUPERVISOR: RIWAYAT SEMUA SALESMAN
+// ============================================
+
+async function loadRiwayatSupervisor(){const container=document.getElementById('riwayatSupervisorResult');if(!container)return;container.innerHTML='<p style="text-align:center;color:#94a3b8;padding:40px;">Memuat data...</p>';const salesmanResult=await postData({action:'getSalesman'});if(!salesmanResult.success)return;let allData=[];for(const sm of salesmanResult.data){const riwayat=await postData({action:'getRiwayat',kodeSalesman:sm.kode});if(riwayat.success){riwayat.data.forEach(d=>{d.kodeSalesman=sm.kode;d.namaSalesman=sm.nama;allData.push(d)})}}allData.sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));if(allData.length===0){container.innerHTML='<p style="text-align:center;color:#94a3b8;">Tidak ada riwayat</p>';return}let html=`<div class="table-wrapper"><table style="font-size:0.85rem;"><thead><tr><th>Tanggal</th><th>Salesman</th><th>Call</th><th>EC</th><th>Item</th><th>Sales</th><th>Aksi</th></tr></thead><tbody>`;allData.forEach(item=>{html+=`<tr><td>${item.tanggal}</td><td><strong>${item.kodeSalesman}</strong><br><small>${item.namaSalesman}</small></td><td>${item.call}</td><td>${item.ec}</td><td>${item.item}</td><td>${formatRupiah(item.sales)}</td><td><button onclick="supervisorEditData('${item.id}','${item.kodeSalesman}','${item.tanggal}',${item.call},${item.ec},${item.item},${item.sales},${item.targetColl},${item.realisasiColl},'${item.podToko||''}',${item.podRp||0},'${item.podKet||''}')" class="btn btn-warning btn-sm">✏️</button><button onclick="supervisorDeleteData('${item.id}','${item.kodeSalesman}')" class="btn btn-danger btn-sm">🗑️</button></td></tr>`});html+=`</tbody></table></div>`;container.innerHTML=html}
+
+async function supervisorEditData(id,kode,tanggal,call,ec,item,sales,targetColl,realisasiColl,podToko,podRp,podKet){const newTanggal=prompt('Tanggal (YYYY-MM-DD):',tanggal);if(!newTanggal)return;const newCall=parseInt(prompt('Call:',call))||0;const newEc=parseInt(prompt('EC HI:',ec))||0;const newItem=parseInt(prompt('Total Item:',item))||0;const newSales=parseFloat(prompt('Sales (Rp):',sales))||0;const newTargetColl=parseFloat(prompt('Target Coll (Rp):',targetColl))||0;const newRealisasiColl=parseFloat(prompt('Realisasi Coll (Rp):',realisasiColl))||0;const result=await postData({action:'editHarian',id,tanggal:newTanggal,call:newCall,ec:newEc,item:newItem,sales:newSales,targetColl:newTargetColl,realisasiColl:newRealisasiColl,podToko,podRp,podKet});if(result.success){showStatus('Data berhasil diupdate oleh Supervisor!','success');loadRiwayatSupervisor();loadMonitoringSalesman()}else{showStatus('Gagal update: '+result.message,'error')}}
+
+async function supervisorDeleteData(id,kode){if(!confirm('Yakin hapus data ini? (Supervisor)'))return;const result=await postData({action:'deleteHarian',id});if(result.success){showStatus('Data berhasil dihapus oleh Supervisor!','success');loadRiwayatSupervisor();loadMonitoringSalesman()}else{showStatus('Gagal hapus!','error')}}
+
+async function lihatRiwayatSalesman(kode,nama){const result=await postData({action:'getRiwayat',kodeSalesman:kode});if(!result.success||result.data.length===0){showStatus('Tidak ada riwayat untuk salesman ini!','error');return}let html=`<div style="max-height:60vh;overflow-y:auto;"><h3 style="margin-bottom:16px;color:var(--primary);">📋 Riwayat: ${kode} - ${nama}</h3><table style="font-size:0.85rem;"><thead><tr><th>Tanggal</th><th>Call</th><th>EC</th><th>Item</th><th>Sales</th><th>Aksi</th></tr></thead><tbody>`;result.data.forEach(item=>{html+=`<tr><td>${item.tanggal}</td><td>${item.call}</td><td>${item.ec}</td><td>${item.item}</td><td>${formatRupiah(item.sales)}</td><td><button onclick="supervisorEditData('${item.id}','${kode}','${item.tanggal}',${item.call},${item.ec},${item.item},${item.sales},${item.targetColl},${item.realisasiColl},'${item.podToko||''}',${item.podRp||0},'${item.podKet||''}')" class="btn btn-warning btn-sm">✏️</button><button onclick="supervisorDeleteData('${item.id}','${kode}')" class="btn btn-danger btn-sm">🗑️</button></td></tr>`});html+=`</tbody></table></div><div style="padding:20px;border-top:2px solid var(--b);display:flex;gap:12px;justify-content:flex-end;"><button onclick="generateRiwayatSalesman('${kode}','${nama}')" class="btn btn-success">📋 Generate Copy</button><button onclick="closeModal()" class="btn btn-secondary">Tutup</button></div>`;const modalContent=document.querySelector('.modal-content');modalContent.innerHTML=`<div class="modal-header"><h3>📋 Riwayat Salesman</h3><button onclick="closeModal()" class="btn btn-danger btn-sm">×</button></div>${html}`;document.getElementById('modalLaporan').classList.add('active')}
+
+function generateRiwayatSalesman(kode,nama){const container=document.querySelector('.modal-content table');if(!container)return;const rows=container.querySelectorAll('tbody tr');let laporan=`*RIWAYAT SALESMAN - ${kode}*\n`;laporan+=`Nama: ${nama}\n`;laporan+=`═══════════════════════════════\n\n`;rows.forEach((row,i)=>{const cells=row.querySelectorAll('td');laporan+=`${i+1}. ${cells[0].textContent}\n`;laporan+=`   Call: ${cells[1].textContent} | EC: ${cells[2].textContent} | Item: ${cells[3].textContent}\n`;laporan+=`   Sales: ${cells[4].textContent}\n\n`});laporan+=`═══════════════════════════════\n`;laporan+=`Generated: ${new Date().toLocaleString('id-ID')}`;closeModal();setTimeout(()=>showModalLaporan(laporan),100)}
+
+async function editDataSalesman(kode,nama){const tanggal=prompt('Masukkan tanggal yang ingin diedit (YYYY-MM-DD):');if(!tanggal)return;const result=await postData({action:'getHarian',kodeSalesman:kode,tanggal:tanggal});if(!result.success||result.data.length===0){showStatus('Tidak ada data di tanggal '+tanggal,'error');return}const data=result.data[0];const newCall=parseInt(prompt('Call:',data.call))||0;const newEc=parseInt(prompt('EC HI:',data.ec))||0;const newItem=parseInt(prompt('Total Item:',data.item))||0;const newSales=parseFloat(prompt('Sales (Rp):',data.sales))||0;const newTargetColl=parseFloat(prompt('Target Coll (Rp):',data.targetColl))||0;const newRealisasiColl=parseFloat(prompt('Realisasi Coll (Rp):',data.realisasiColl))||0;const editResult=await postData({action:'editHarian',id:data.id,tanggal:tanggal,call:newCall,ec:newEc,item:newItem,sales:newSales,targetColl:newTargetColl,realisasiColl:newRealisasiColl,podToko:data.podToko||'',podRp:data.podRp||0,podKet:data.podKet||''});if(editResult.success){showStatus('Data berhasil diupdate oleh Supervisor!','success');loadMonitoringSalesman()}else{showStatus('Gagal update: '+editResult.message,'error')}}
+
+// ============================================
+// SUPERVISOR: LAPORAN
+// ============================================
+
+async function loadLaporanPeriode(){const dari=document.getElementById('lapDari').value;const sampai=document.getElementById('lapSampai').value;if(!dari||!sampai){showStatus('Pilih rentang tanggal!','error');return}const result=await postData({action:'getLaporanPeriode',dari,sampai});renderLaporanPeriode(result,dari,sampai)}
+
+function renderLaporanPeriode(result,dari,sampai){const container=document.getElementById('laporanResult');if(!result.success||result.data.length===0){container.innerHTML='<div class="laporan-card"><p style="text-align:center;color:#94a3b8;">Tidak ada data</p></div>';return}let html=`<div class="laporan-card"><h4>📅 Laporan Periode: ${formatDate(dari)} s/d ${formatDate(sampai)}</h4><div class="table-wrapper"><table><thead><tr><th>Tanggal</th><th>Salesman</th><th>Call</th><th>EC</th><th>Item</th><th>Sales</th><th>Target Coll</th><th>Realisasi</th></tr></thead><tbody>`;result.data.forEach(d=>{html+=`<tr><td>${d.tanggal}</td><td>${d.kodeSalesman}</td><td>${d.call}</td><td>${d.ec}</td><td>${d.item}</td><td>${formatRupiah(d.sales)}</td><td>${formatRupiah(d.targetColl)}</td><td>${formatRupiah(d.realisasiColl)}</td></tr>`});html+=`</tbody></table></div><button onclick="generateLaporanPeriode('${dari}','${sampai}')" class="btn btn-success" style="margin-top:16px;">📋 Generate Copy</button></div>`;container.innerHTML=html}
+
+async function loadLaporanAkumulasi(){const dari=document.getElementById('lapDari').value;const sampai=document.getElementById('lapSampai').value;if(!dari||!sampai){showStatus('Pilih rentang tanggal!','error');return}const result=await postData({action:'getLaporanAkumulasi',dari,sampai});renderLaporanAkumulasi(result,dari,sampai)}
+
+function renderLaporanAkumulasi(result,dari,sampai){const container=document.getElementById('laporanResult');if(!result.success||result.data.length===0){container.innerHTML='<div class="laporan-card"><p style="text-align:center;color:#94a3b8;">Tidak ada data</p></div>';return}let html=`<div class="laporan-card"><h4>📊 Laporan Akumulasi: ${formatDate(dari)} s/d ${formatDate(sampai)}</h4><div class="table-wrapper"><table><thead><tr><th>Kode</th><th>Total Call</th><th>Total EC</th><th>Total Item</th><th>Total Sales</th><th>Target Coll</th><th>Realisasi</th></tr></thead><tbody>`;result.data.forEach(d=>{html+=`<tr><td><strong>${d.kodeSalesman}</strong></td><td>${d.totalCall}</td><td>${d.totalEC}</td><td>${d.totalItem}</td><td>${formatRupiah(d.totalSales)}</td><td>${formatRupiah(d.totalTargetColl)}</td><td>${formatRupiah(d.totalRealisasiColl)}</td></tr>`});html+=`</tbody></table></div><button onclick="generateLaporanAkumulasi('${dari}','${sampai}')" class="btn btn-success" style="margin-top:16px;">📋 Generate Copy</button></div>`;container.innerHTML=html}
+
+async function loadLaporanPerSalesman(){const kode=document.getElementById('lapSalesman').value;const dari=document.getElementById('lapDari').value;const sampai=document.getElementById('lapSampai').value;if(!kode){showStatus('Pilih kode salesman!','error');return}const result=await postData({action:'getLaporanPerSalesman',kodeSalesman:kode,dari,sampai});renderLaporanPerSalesman(result,kode,dari,sampai)}
+
+function renderLaporanPerSalesman(result,kode,dari,sampai){const container=document.getElementById('laporanResult');const salesman=APP.salesmanList.find(s=>s.kode===kode);const nama=salesman?salesman.nama:kode;if(!result.success||result.data.length===0){container.innerHTML='<div class="laporan-card"><p style="text-align:center;color:#94a3b8;">Tidak ada data</p></div>';return}let html=`<div class="laporan-card"><h4>👤 Laporan Salesman: ${kode} - ${nama}</h4><p style="color:#64748b;margin-bottom:16px;">Periode: ${formatDate(dari)} s/d ${formatDate(sampai)}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;"><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total Call</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${result.total.call}</div></div><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total EC</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${result.total.ec}</div></div><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total Item</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${result.total.item}</div></div><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total Sales</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${formatRupiah(result.total.sales)}</div></div></div><div class="table-wrapper"><table><thead><tr><th>Tanggal</th><th>Call</th><th>EC</th><th>Item</th><th>Sales</th><th>Target Coll</th><th>Realisasi</th></tr></thead><tbody>`;result.data.forEach(d=>{html+=`<tr><td>${d.tanggal}</td><td>${d.call}</td><td>${d.ec}</td><td>${d.item}</td><td>${formatRupiah(d.sales)}</td><td>${formatRupiah(d.targetColl)}</td><td>${formatRupiah(d.realisasiColl)}</td></tr>`});html+=`</tbody></table></div><button onclick="generateLaporanSalesman('${kode}','${dari}','${sampai}')" class="btn btn-success" style="margin-top:16px;">📋 Generate Copy</button></div>`;container.innerHTML=html}
+
+async function loadLaporanTanggal(){const tanggal=document.getElementById('lapDari').value;if(!tanggal){showStatus('Pilih tanggal!','error');return}const result=await postData({action:'getLaporanTanggal',tanggal});renderLaporanTanggal(result,tanggal)}
+
+function renderLaporanTanggal(result,tanggal){const container=document.getElementById('laporanResult');if(!result.success||result.data.length===0){container.innerHTML='<div class="laporan-card"><p style="text-align:center;color:#94a3b8;">Tidak ada data</p></div>';return}let html=`<div class="laporan-card"><h4>📆 Laporan Tanggal: ${formatDate(tanggal)}</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;"><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total Call</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${result.total.call}</div></div><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total EC</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${result.total.ec}</div></div><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total Item</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${result.total.item}</div></div><div style="background:#f8fafc;padding:16px;border-radius:12px;text-align:center;"><div style="color:#64748b;font-size:0.85rem;">Total Sales</div><div style="font-size:1.4rem;font-weight:700;color:#2563eb;">${formatRupiah(result.total.sales)}</div></div></div><div class="table-wrapper"><table><thead><tr><th>Salesman</th><th>Call</th><th>EC</th><th>Item</th><th>Sales</th><th>Target Coll</th><th>Realisasi</th></tr></thead><tbody>`;result.data.forEach(d=>{html+=`<tr><td><strong>${d.kodeSalesman}</strong></td><td>${d.call}</td><td>${d.ec}</td><td>${d.item}</td><td>${formatRupiah(d.sales)}</td><td>${formatRupiah(d.targetColl)}</td><td>${formatRupiah(d.realisasiColl)}</td></tr>`});html+=`</tbody></table></div><button onclick="generateLaporanTanggal('${tanggal}')" class="btn btn-success" style="margin-top:16px;">📋 Generate Copy</button></div>`;container.innerHTML=html}
+
+function generateLaporanPeriode(dari,sampai){const container=document.getElementById('laporanResult');const rows=container.querySelectorAll('table tbody tr');let laporan=`*LAPORAN PERIODE PENJUALAN*\n`;laporan+=`═══════════════════════════════\n\n`;laporan+=`📅 Periode: ${formatDate(dari)} s/d ${formatDate(sampai)}\n\n`;rows.forEach((row,i)=>{const cells=row.querySelectorAll('td');laporan+=`${i+1}. ${cells[1].textContent} | ${cells[0].textContent}\n`;laporan+=`   Call: ${cells[2].textContent} | EC: ${cells[3].textContent} | Item: ${cells[4].textContent}\n`;laporan+=`   Sales: ${cells[5].textContent} | Coll: ${cells[6].textContent} | Real: ${cells[7].textContent}\n\n`});laporan+=`═══════════════════════════════\n`;laporan+=`Generated: ${new Date().toLocaleString('id-ID')}`;showModalLaporan(laporan)}
+
+function generateLaporanAkumulasi(dari,sampai){const container=document.getElementById('laporanResult');const rows=container.querySelectorAll('table tbody tr');let laporan=`*LAPORAN AKUMULASI PENJUALAN*\n`;laporan+=`═══════════════════════════════\n\n`;laporan+=`📅 Periode: ${formatDate(dari)} s/d ${formatDate(sampai)}\n\n`;rows.forEach((row,i)=>{const cells=row.querySelectorAll('td');laporan+=`${i+1}. *${cells[0].textContent}*\n`;laporan+=`   Total Call: ${cells[1].textContent}\n`;laporan+=`   Total EC: ${cells[2].textContent}\n`;laporan+=`   Total Item: ${cells[3].textContent}\n`;laporan+=`   Total Sales: ${cells[4].textContent}\n`;laporan+=`   Target Coll: ${cells[5].textContent}\n`;laporan+=`   Realisasi: ${cells[6].textContent}\n\n`});laporan+=`═══════════════════════════════\n`;laporan+=`Generated: ${new Date().toLocaleString('id-ID')}`;showModalLaporan(laporan)}
+
+function generateLaporanSalesman(kode,dari,sampai){const container=document.getElementById('laporanResult');const salesman=APP.salesmanList.find(s=>s.kode===kode);const nama=salesman?salesman.nama:kode;const rows=container.querySelectorAll('table tbody tr');let laporan=`*LAPORAN SALESMAN*\n`;laporan+=`═══════════════════════════════\n\n`;laporan+=`👤 Salesman: ${kode} - ${nama}\n`;laporan+=`📅 Periode: ${formatDate(dari)} s/d ${formatDate(sampai)}\n\n`;rows.forEach((row,i)=>{const cells=row.querySelectorAll('td');laporan+=`${i+1}. ${cells[0].textContent}\n`;laporan+=`   Call: ${cells[1].textContent} | EC: ${cells[2].textContent} | Item: ${cells[3].textContent}\n`;laporan+=`   Sales: ${cells[4].textContent}\n\n`});laporan+=`═══════════════════════════════\n`;laporan+=`Generated: ${new Date().toLocaleString('id-ID')}`;showModalLaporan(laporan)}
+
+function generateLaporanTanggal(tanggal){const container=document.getElementById('laporanResult');const rows=container.querySelectorAll('table tbody tr');let laporan=`*LAPORAN HARIAN PENJUALAN*\n`;laporan+=`═══════════════════════════════\n\n`;laporan+=`📅 Tanggal: ${formatDate(tanggal)}\n\n`;rows.forEach((row,i)=>{const cells=row.querySelectorAll('td');laporan+=`${i+1}. *${cells[0].textContent}*\n`;laporan+=`   Call: ${cells[1].textContent} | EC: ${cells[2].textContent} | Item: ${cells[3].textContent}\n`;laporan+=`   Sales: ${cells[4].textContent}\n\n`});laporan+=`═══════════════════════════════\n`;laporan+=`Generated: ${new Date().toLocaleString('id-ID')}`;showModalLaporan(laporan)}
+
+function showModalLaporan(text){document.getElementById('laporanText').value=text;document.getElementById('modalLaporan').classList.add('active')}
+
+// ============================================
+// UTILITIES
+// ============================================
+
+function formatRupiah(angka){if(angka===undefined||angka===null||isNaN(angka))return'Rp 0';return'Rp '+Math.round(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+
+function formatDate(dateStr){if(!dateStr)return'-';const d=new Date(dateStr);if(isNaN(d.getTime()))return dateStr;return d.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'})}
+
+function formatDateLong(dateStr){if(!dateStr)return'-';const d=new Date(dateStr);if(isNaN(d.getTime()))return dateStr;return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+
+function showStatus(message,type){const status=document.getElementById('statusMessage');status.textContent=message;status.className='status show '+type;setTimeout(()=>{status.classList.remove('show')},4000)}
+</script>
+</body>
+</html>
